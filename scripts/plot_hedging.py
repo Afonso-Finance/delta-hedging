@@ -13,6 +13,8 @@ from hedging import delta_hedge_pnl
 S0, K, T, r, sigma = 100.0, 100.0, 1.0, 0.05, 0.20
 Ns = [4, 12, 26, 52, 126, 252]
 sds = [delta_hedge_pnl(S0, K, T, r, sigma, r, n, 20_000, seed=42).std() for n in Ns]
+slope = np.polyfit(np.log(Ns[1:]), np.log(sds[1:]), 1)[0]  # std ~ N^slope, N = 12 to 252
+print(f"Fitted exponent (N = 12 to 252): {slope:.3f}")
 pnl12 = delta_hedge_pnl(S0, K, T, r, sigma, r, 12, 20_000, seed=42)
 pnl252 = delta_hedge_pnl(S0, K, T, r, sigma, r, 252, 20_000, seed=42)
 

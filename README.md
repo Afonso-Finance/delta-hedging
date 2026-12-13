@@ -56,7 +56,7 @@ The left panel shows the P&L histograms for monthly and daily rebalancing, and t
 
 (Each standard deviation has a Monte Carlo error of about 1%, so 6.85 and 6.87 are the same within noise.)
 
-For large N the spread follows the 1/sqrt(N) law: half the risk corresponds to 4x the rebalances. 
+For large N the spread follows the 1/sqrt(N) law: half the risk corresponds to 4x the rebalances. A fit for N = 12 to 252 gives an exponent of -0.49 (printed by `scripts/plot_hedging.py`).
 
 So, when the volatility is right discrete delta hedging has no bias when μ = r, and otherwise has only a bias that shrinks like 1/N. The only risk left comes from rebalancing at discrete times. That risk falls like 1/sqrt(N): std ~ 6.9/sqrt(N) for S0 = K = 100, σ = 20% and T = 1 (no transaction costs).
 
@@ -106,12 +106,12 @@ with Γ calculated with the implied volatility.
 
 ## Tests
 
-The tests use pytest (23 test functions, 39 cases in total since some run with different parameters). The idea is always to compare the code with something I already know the answer to:
+The tests use pytest (24 test functions, 40 cases in total since some run with different parameters). The idea is always to compare the code with something I already know the answer to:
 
 - Black-Scholes: the call and put prices, and Δ and Γ compared with finite differences.
 - Binomial tree: a two-step tree done by hand, put-call parity, and the two pricing methods giving the same price.
 - GBM: the mean and variance of ln S(t), and E[S(T)] = S0 exp(μT).
-- Delta hedging: one rebalance checked by hand on every path, zero mean P&L for μ = r, the bias for μ = 15% with a single hedge (compared with its exact value, -0.98), and the std of the P&L falling like 1/sqrt(N) (for N = 1 it is compared with the exact value, 5.95).
+- Delta hedging: one and two rebalances checked by hand on every path, zero mean P&L for μ = r, the bias for μ = 15% with a single hedge (compared with its exact value, -0.98), and the std of the P&L falling like 1/sqrt(N) (for N = 1 it is compared with the exact value, 5.95).
 - Wrong volatility: the mean P&L compared with both formulas above.
 
 The tests with random numbers use fixed seeds and a tolerance of 4 standard errors (the std ones use 5% and 10% instead).
