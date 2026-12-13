@@ -8,6 +8,21 @@ Unless stated otherwise, all results use S0 = K = 100, r = 5%, σ = 20% and T = 
 
 This is my first quant finance project, and thus was made for me to practice and to better understand the core concepts.
 
+## How to run
+
+```bash
+git clone https://github.com/Afonso-Finance/delta-hedging.git
+cd delta-hedging
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+pip install -r requirements.txt
+pytest -v
+python scripts/plot_crr_convergence.py
+python scripts/plot_gbm_paths.py
+python scripts/plot_hedging.py
+python scripts/plot_wrong_vol.py
+```
+
 ## Results
 
 ### Binomial tree converges to Black-Scholes
@@ -88,21 +103,6 @@ whose standard deviation is proportional to Δt. Adding N roughly independent er
 ```
 
 with Γ calculated with the implied volatility.
-
-## How to run
-
-```bash
-git clone https://github.com/Afonso-Finance/delta-hedging.git
-cd delta-hedging
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-pip install -r requirements.txt
-pytest -v
-python scripts/plot_crr_convergence.py
-python scripts/plot_gbm_paths.py
-python scripts/plot_hedging.py
-python scripts/plot_wrong_vol.py
-```
 
 ## Tests
 
