@@ -21,6 +21,7 @@ python scripts/plot_crr_convergence.py
 python scripts/plot_gbm_paths.py
 python scripts/plot_hedging.py
 python scripts/plot_wrong_vol.py
+python scripts/plot_wrong_vol_spread.py
 ```
 
 ## Results
@@ -73,6 +74,12 @@ The average P&L for each pair is calculated via sample-mean Monte Carlo, using t
 The results: the mean P&L is +1.95 +/- 0.005 at 15% realized volatility, 0.00 +/- 0.003 at 20% and -1.97 +/- 0.007 at 25% (+/- one Monte Carlo standard error, std/sqrt(20 000)). With μ = r this matches the price difference (C(σ_imp) - C(σ_real)) exp(rT), which is +1.95 and -1.98. This mean does not depend on the hedge (any self-financing strategy gives the same average): what hedging at the implied volatility changes is the spread.
 
 Another thing the figure shows is that the histograms get wider when the volatility is wrong (std 0.74 at 15% and 0.99 at 25%, against 0.43 at 20%). There are two effects: the ordinary discrete-hedging noise (which grows with the realized volatility) and the vol mismatch itself. For the latter, each day adds on average (1/2)ΓS^2(σ_imp^2 - σ_real^2)Δt, and Γ depends on the path: the ones that stay near the strike pick up much more of this than paths that move away from it. The final P&L thus depends on where the path went. This second effect comes from hedging with the implied volatility: if the hedge used the realized volatility instead (assuming it was known), the P&L (C(σ_imp) - C(σ_real)) exp(rT) would be locked in, and only the ordinary discrete-hedging noise would be left.
+
+![P&L spread against N when hedging at 20% implied volatility](figures/wrong_vol_spread.png)
+
+To separate the two effects, the figure above repeats the hedge for more rebalances, up to N = 1008 (4 hedges a day). With the right volatility the spread keeps falling like 1/sqrt(N): 4x the rebalances halve it, from 0.43 to 0.22. With the wrong one it stops at a floor: it only goes from 0.74 to 0.68 at 15% and from 0.99 to 0.88 at 25%. This floor is the path-dependent gamma part, and it does not go away even with continuous hedging.
+
+This can be checked directly: at N = 1008 the script also computes, on each path, the gamma term (the sum inside the expectation of the wrong-volatility formula, see Method). Its standard deviation is 0.65 at 15% and 0.83 at 25% (out of 0.68 and 0.88), and its correlation with the P&L of each path is 0.98 and 0.93. What is left (0.14 and 0.32) is the discrete-hedging noise, which keeps falling with N. The mean of the gamma term is +1.96 and -1.98, close to the price difference, so the same formula gives both the mean and the spread.
 
 We conclude that, on average, the option seller who delta hedges profits if σ_imp > σ_real and loses if σ_imp < σ_real: loosely speaking, the trade is a bet on volatility and not on the direction of the stock (this is one of the big takeaways).
 
